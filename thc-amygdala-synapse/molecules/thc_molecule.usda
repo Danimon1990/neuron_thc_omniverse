@@ -1,0 +1,1113 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (0, 0, 50000000000)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (5.8222568937064425, 5.411592447475514, -3.1865162062774006)
+                double3 target = (-1.9929710965903142, -0.5813598219219136, -0.29203724968145117)
+            }
+            dictionary Right = {
+                double3 position = (-50000000000, 0, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 50000000000, 0)
+                double radius = 5
+            }
+            string boundCamera = "/World/Camera"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./thc_molecule.usda"
+        }
+        int refinementOverrideImplVersion = 0
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1e-10
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def "Materials"
+    {
+        def Material "Mat_C"
+        {
+            token outputs:surface.connect = </World/Materials/Mat_C/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.043615863, 0.21839082, 0.038657684)
+                float inputs:metallic = 0.05
+                float inputs:roughness = 0.35
+                color3f inputs:specularColor = (0.61149424, 0.18977407, 0.18977407)
+                token outputs:surface
+            }
+        }
+
+        def Material "Mat_O"
+        {
+            token outputs:surface.connect = </World/Materials/Mat_O/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.1, 0.1)
+                float inputs:metallic = 0.05
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "Mat_H"
+        {
+            token outputs:surface.connect = </World/Materials/Mat_H/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18325126, 0.35172415, 0.05498216)
+                color3f inputs:emissiveColor = (0.13368213, 0.570115, 0.15847939)
+                float inputs:metallic = 0.05
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "Mat_Bond"
+        {
+            token outputs:surface.connect = </World/Materials/Mat_Bond/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1154393, 0.19770116, 0.1312878)
+                float inputs:metallic = 0.05
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Atoms"
+    {
+        def Sphere "C_0"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_1"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (0.699999988079071, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_2"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (1.0499999523162842, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_3"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (0.699999988079071, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_4"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (0, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_5"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-0.3499999940395355, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "O_6"
+        {
+            rel material:binding = </World/Materials/Mat_O>
+            color3f[] primvars:displayColor = [(0.9, 0.1, 0.1)]
+            double radius = 0.16
+            double3 xformOp:translate = (-1.0499999523162842, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_7"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-1.399999976158142, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_8"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.0999999046325684, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_9"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.450000047683716, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_10"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.0999999046325684, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_11"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-1.399999976158142, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_12"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.450000047683716, -0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_13"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-3.1500000953674316, -0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_14"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.450000047683716, -1.315000057220459, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "O_15"
+        {
+            rel material:binding = </World/Materials/Mat_O>
+            color3f[] primvars:displayColor = [(0.9, 0.1, 0.1)]
+            double radius = 0.16
+            double3 xformOp:translate = (1.0499999523162842, 1.815000057220459, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_16"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (1.75, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_17"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (2.0999999046325684, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_18"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (2.799999952316284, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_19"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (3.1500000953674316, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_20"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (3.8499999046325684, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_21"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.450000047683716, 0.6050000190734863, 0.7699999809265137)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "C_22"
+        {
+            rel material:binding = </World/Materials/Mat_C>
+            color3f[] primvars:displayColor = [(0.25, 0.25, 0.25)]
+            double radius = 0.175
+            double3 xformOp:translate = (-2.450000047683716, 0.6050000190734863, -0.7699999809265137)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_23"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (0.925000011920929, -0.44999998807907104, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_24"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (1.5750000476837158, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_25"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-0.2750000059604645, 1.659999966621399, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_26"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-1.125, -0.44999998807907104, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_27"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-2.375, -0.44999998807907104, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_28"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-3.424999952316284, -0.15000000596046448, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_29"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-3.424999952316284, -1.0499999523162842, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_30"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-2.7249999046325684, -1.7000000476837158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_31"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (-2.174999952316284, -1.5499999523162842, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_32"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (1.0499999523162842, 2.2750000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_33"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (4.125, 0.44999998807907104, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_34"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (4.125, -0.44999998807907104, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "H_35"
+        {
+            rel material:binding = </World/Materials/Mat_H>
+            color3f[] primvars:displayColor = [(0.92, 0.92, 0.92)]
+            double radius = 0.09
+            double3 xformOp:translate = (3.8499999046325684, 0, 0.5450000166893005)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "VisibilityHull" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            doc = "Large low-roughness shell so the molecule reads in wide shots; tune radius/translate in Kit."
+        )
+        {
+            rel material:binding = </World/Materials/Mat_Bond>
+            double radius = 5.5
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.8426624, 0.5648329, 0.007522835)
+            double3 xformOp:translate = (0.5421190971011617, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Bonds" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Materials/Mat_C> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        token visibility = "inherited"
+
+        def Cylinder "Bond_0_1"
+        {
+            uniform token axis = "Y"
+            double height = 0.699999988079071
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            double3 xformOp:translate = (0.3499999940395355, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_1_2"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.965813, 0, 0, -0.25923976)
+            double3 xformOp:translate = (0.875, 0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_2_3"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.965813, 0, -0, 0.25923976)
+            double3 xformOp:translate = (0.875, 0.9075000286102295, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_3_4"
+        {
+            uniform token axis = "Y"
+            double height = 0.699999988079071
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+            double3 xformOp:translate = (0.3499999940395355, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_4_5"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923976, 0, -0, 0.965813)
+            double3 xformOp:translate = (-0.17499999701976776, 0.9075000286102295, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_5_0"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923976, 0, 0, -0.965813)
+            double3 xformOp:translate = (-0.17499999701976776, 0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_5_6"
+        {
+            uniform token axis = "Y"
+            double height = 0.6999999284744263
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+            double3 xformOp:translate = (-0.699999988079071, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_6_7"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923976, 0, -0, 0.965813)
+            double3 xformOp:translate = (-1.2249999046325684, 0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_7_8"
+        {
+            uniform token axis = "Y"
+            double height = 0.6999999284744263
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+            double3 xformOp:translate = (-1.75, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_8_9"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989457011222839
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.965813, 0, -0, 0.25923982)
+            double3 xformOp:translate = (-2.2750000953674316, 0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_9_10"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989457011222839
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.965813, 0, 0, -0.25923982)
+            double3 xformOp:translate = (-2.2750000953674316, 0.9075000286102295, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_10_11"
+        {
+            uniform token axis = "Y"
+            double height = 0.6999999284744263
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            double3 xformOp:translate = (-1.75, 1.2100000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_11_5"
+        {
+            uniform token axis = "Y"
+            double height = 1.2118271589279175
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.2958569, -0.08679567, -0.038025446, -0.9505205)
+            float3 xformOp:scale = (0.9715846, 0.43125638, 1)
+            double3 xformOp:translate = (-1.2154405109604367, 0.9529000619655867, 1.670764634849551e-15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cylinder "Bond_8_12"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989457011222839
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923982, 0, -0, 0.965813)
+            double3 xformOp:translate = (-2.2750000953674316, -0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_12_13"
+        {
+            uniform token axis = "Y"
+            double height = 0.7000000476837158
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+            double3 xformOp:translate = (-2.8000001907348633, -0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_12_14"
+        {
+            uniform token axis = "Y"
+            double height = 0.7100000381469727
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0, 1, 0, 0)
+            double3 xformOp:translate = (-2.450000047683716, -0.9600000381469727, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_3_15"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.965813, 0, 0, -0.25923976)
+            double3 xformOp:translate = (0.875, 1.5125000476837158, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_2_16"
+        {
+            uniform token axis = "Y"
+            double height = 0.9252162575721741
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.9093683, 0, 0, -0.41599205)
+            double3 xformOp:translate = (1.399999976158142, 0.9075000286102295, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_16_17"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989456415176392
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923976, 0, 0, -0.965813)
+            double3 xformOp:translate = (1.9249999523162842, 0.9075000286102295, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_17_18"
+        {
+            uniform token axis = "Y"
+            double height = 0.7000000476837158
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            double3 xformOp:translate = (2.4499998092651367, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_18_19"
+        {
+            uniform token axis = "Y"
+            double height = 0.6989457011222839
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.25923982, 0, 0, -0.965813)
+            double3 xformOp:translate = (2.9749999046325684, 0.30250000953674316, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_19_20"
+        {
+            uniform token axis = "Y"
+            double height = 0.6999998092651367
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            double3 xformOp:translate = (3.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_9_21"
+        {
+            uniform token axis = "Y"
+            double height = 0.7699999809265137
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+            double3 xformOp:translate = (-2.450000047683716, 0.6050000190734863, 0.38499999046325684)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_9_22"
+        {
+            uniform token axis = "Y"
+            double height = 0.7699999809265137
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+            double3 xformOp:translate = (-2.450000047683716, 0.6050000190734863, -0.38499999046325684)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_1_23"
+        {
+            uniform token axis = "Y"
+            double height = 0.5031152963638306
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.22975293, 0, 0, -0.97324896)
+            double3 xformOp:translate = (0.8125, -0.22499999403953552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_2_24"
+        {
+            uniform token axis = "Y"
+            double height = 0.5250000953674316
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            double3 xformOp:translate = (1.3125, 0.6050000190734863, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_4_25"
+        {
+            uniform token axis = "Y"
+            double height = 0.5273755192756653
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.96262187, 0, -0, 0.27084884)
+            double3 xformOp:translate = (-0.13750000298023224, 1.434999942779541, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_7_26"
+        {
+            uniform token axis = "Y"
+            double height = 0.5273755788803101
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.27084884, 0, 0, -0.96262187)
+            double3 xformOp:translate = (-1.2625000476837158, -0.22499999403953552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_8_27"
+        {
+            uniform token axis = "Y"
+            double height = 0.5273756384849548
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.2708489, 0, -0, 0.96262187)
+            double3 xformOp:translate = (-2.237499952316284, -0.22499999403953552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_13_28"
+        {
+            uniform token axis = "Y"
+            double height = 0.5316483378410339
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.9632832, 0, -0, 0.26848754)
+            double3 xformOp:translate = (-3.2874999046325684, -0.3774999976158142, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_13_29"
+        {
+            uniform token axis = "Y"
+            double height = 0.5231155157089233
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.27324677, 0, -0, 0.961944)
+            double3 xformOp:translate = (-3.2874999046325684, -0.8274999856948853, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_14_30"
+        {
+            uniform token axis = "Y"
+            double height = 0.4731278121471405
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.30517733, 0, -0, 0.95229554)
+            double3 xformOp:translate = (-2.5875000953674316, -1.5075000524520874, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_14_31"
+        {
+            uniform token axis = "Y"
+            double height = 0.36173194646835327
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.41853788, 0, 0, -0.9081993)
+            double3 xformOp:translate = (-2.3125, -1.4325000047683716, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_15_32"
+        {
+            uniform token axis = "Y"
+            double height = 0.46000003814697266
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (1.0499999523162842, 2.0450000762939453, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_20_33"
+        {
+            uniform token axis = "Y"
+            double height = 0.5273756384849548
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.96262187, 0, 0, -0.2708489)
+            double3 xformOp:translate = (3.987499952316284, 0.22499999403953552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_20_34"
+        {
+            uniform token axis = "Y"
+            double height = 0.5273756384849548
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.2708489, 0, 0, -0.96262187)
+            double3 xformOp:translate = (3.987499952316284, -0.22499999403953552, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Bond_20_35"
+        {
+            uniform token axis = "Y"
+            double height = 0.5450000166893005
+            rel material:binding = </World/Materials/Mat_Bond>
+            color3f[] primvars:displayColor = [(0.65, 0.65, 0.65)]
+            double radius = 0.045
+            quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+            double3 xformOp:translate = (3.8499999046325684, 0, 0.27250000834465027)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def Camera "Camera" (
+        prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+    )
+    {
+        float exposure:responsivity = 1.1026709
+        float exposure:time = 0.02
+        float focalLength = 35
+        custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -41.83967258545669)
+        float3 xformOp:rotateYXZ = (-6.5219026, 17.68248, 2.0738251)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (11.52753302285867, 2.621207108640774, 39.82967733484807)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateYXZ", "xformOp:scale"]
+    }
+
+    def DomeLight "DomeLight"
+    {
+        float inputs:intensity = 800
+    }
+
+    def DistantLight "KeyLight"
+    {
+        float inputs:angle = 0.5
+        float inputs:intensity = 2000
+        float3 xformOp:rotateXYZ = (-45, 30, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Scope "Looks"
+    {
+        def Material "OmniPBR"
+        {
+            token outputs:mdl:displacement.connect = </World/Looks/OmniPBR/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </World/Looks/OmniPBR/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/OmniPBR/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_tint = (0.5838763, 0.8551724, 0.5876183)
+                float inputs:opacity_constant = 0.11
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+}
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/Camera>
+                token omni:rtx:ambientOcclusion:denoiserMode = "none"
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:debug:view:pixelDebug:enableFixedTextPos = 1
+                token omni:rtx:directLighting:sampledLighting:denoisingTechnique = "None"
+                bool omni:rtx:dlss:frameGeneration = 1
+                bool omni:rtx:indirectDiffuse:denoiser:enabled = 0
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                bool omni:rtx:reflections:denoiser:enabled = 0
+                token omni:rtx:rendermode = "RealTimePathTracing"
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                int omni:rtx:rt:sss:samples = 1
+                int omni:rtx:rtpt:maxVolumeBounces = 15
+                float omni:rtx:rtpt:modulatingRoughnessThreshold = 0.08
+                bool omni:rtx:scene:hydra:materialSyncLoads
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}
+
+over "OmniverseKit_Persp" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float focalLength = 18.147562
+    float focusDistance = 400
+    custom uniform vector3d omni:kit:centerOfInterest = (-2.220446049250313e-16, 2.220446049250313e-16, -10.265051089681453)
+    float3 xformOp:rotateXYZ = (144.28026, 69.677185, -180)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (5.8222568937064425, 5.411592447475514, -3.1865162062774006)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+over "OmniverseKit_Front" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -49999999999.99999)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (-0, 0, -0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 0, 50000000000)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+over "OmniverseKit_Right" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -49999999999.99999)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (0, -90, -0)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (-50000000000, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+
+over "OmniverseKit_Top" (
+    customData = {
+        dictionary omni = {
+            dictionary kit = {
+                bool hide_in_stage_window = 1
+                bool no_delete = 1
+            }
+        }
+    }
+    hide_in_stage_window = true
+    kind = "component"
+    no_delete = true
+)
+{
+    float2 clippingRange = (1, 10000000)
+    float horizontalAperture = 50
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -49999999999.99999)
+    token projection = "orthographic"
+    float verticalAperture = 50
+    float3 xformOp:rotateXYZ = (90, -4.961563e-15, 180)
+    float3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 50000000000, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+}
+

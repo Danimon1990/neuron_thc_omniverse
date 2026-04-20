@@ -1,0 +1,340 @@
+#usda 1.0
+(
+    doc = """Materials library.
+    ===========================
+    All materials defined under /Materials scope.
+    Bound to geometry via 'rel material:binding' in structure/ and molecules/ files.
+
+    All shaders use UsdPreviewSurface — compatible with usdview, Hydra Storm,
+    Karma, Arnold, and RenderMan (with appropriate plugins).
+
+    Emissive color is the primary visual communication channel.
+    Color coding:
+      Cyan / cool blue    → presynaptic neuron, vesicles
+      Blue-violet / teal  → postsynaptic neuron, PSD
+      Electric green      → glutamate molecules, receptor activation
+      Magenta / purple    → CB1 receptors (unbound and bound)
+      Amber / gold        → THC molecules
+      Red-orange          → stress state environment
+      White-green         → receptor activation flash
+
+    Notes on HDR emissive values:
+      Some emissive values exceed 1.0. These are HDR values for use with
+      Hydra Storm bloom / Karma physical sky. They will clamp to white in
+      non-HDR renders. Flag these with [HDR] in comments.
+
+    Animation of materials:
+      The anim_states.usda layer uses 'over Material ... over Shader ...'
+      to animate emissiveColor and opacity with timeSamples.
+      Base values here are the at-rest defaults.
+    """
+)
+
+def Scope "Materials"
+{
+    # ══════════════════════════════════════════════════════════════════
+    # NEURON MATERIALS
+    # ══════════════════════════════════════════════════════════════════
+
+    # Presynaptic neuron body — large, mostly off-frame. Lower emissive.
+    def Material "NeuronBody_Pre"
+    {
+        token outputs:surface.connect = </Materials/NeuronBody_Pre/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.04, 0.35, 0.55)
+            color3f inputs:emissiveColor = (0.0,  0.18, 0.30)
+            float   inputs:roughness     = 0.75
+            float   inputs:metallic      = 0.0
+            float   inputs:opacity       = 0.88
+            token   outputs:surface
+        }
+    }
+
+    # Postsynaptic neuron body — blue-violet, large, mostly off-frame.
+    def Material "NeuronBody_Post"
+    {
+        token outputs:surface.connect = </Materials/NeuronBody_Post/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.10, 0.08, 0.50)
+            color3f inputs:emissiveColor = (0.04, 0.0,  0.28)
+            float   inputs:roughness     = 0.75
+            float   inputs:metallic      = 0.0
+            float   inputs:opacity       = 0.88
+            token   outputs:surface
+        }
+    }
+
+    # Presynaptic membrane — translucent cyan, in-focus geometry.
+    # The terminal bouton and axon use this. Slightly glassy.
+    def Material "NeuronMembrane_Pre"
+    {
+        token outputs:surface.connect = </Materials/NeuronMembrane_Pre/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.05, 0.52, 0.72)
+            color3f inputs:emissiveColor = (0.0,  0.30, 0.50)
+            float   inputs:roughness     = 0.35
+            float   inputs:metallic      = 0.05
+            float   inputs:opacity       = 0.58
+            float   inputs:ior           = 1.45
+            token   outputs:surface
+        }
+    }
+
+    # Postsynaptic membrane — translucent blue-violet.
+    # Dendritic spine and dendrite use this.
+    def Material "NeuronMembrane_Post"
+    {
+        token outputs:surface.connect = </Materials/NeuronMembrane_Post/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.12, 0.08, 0.60)
+            color3f inputs:emissiveColor = (0.06, 0.0,  0.38)
+            float   inputs:roughness     = 0.35
+            float   inputs:metallic      = 0.05
+            float   inputs:opacity       = 0.58
+            float   inputs:ior           = 1.45
+            token   outputs:surface
+        }
+    }
+
+    # Active zone — bright cyan disc. Highlighted release site.
+    def Material "ActiveZone"
+    {
+        token outputs:surface.connect = </Materials/ActiveZone/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.25, 0.70, 0.90)
+            color3f inputs:emissiveColor = (0.08, 0.45, 0.75)
+            float   inputs:roughness     = 0.20
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # Postsynaptic density — subtle purple-blue disc, structural marker.
+    def Material "PSD"
+    {
+        token outputs:surface.connect = </Materials/PSD/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.18, 0.12, 0.45)
+            color3f inputs:emissiveColor = (0.04, 0.0,  0.18)
+            float   inputs:roughness     = 0.55
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # ══════════════════════════════════════════════════════════════════
+    # RECEPTOR MATERIALS
+    # ══════════════════════════════════════════════════════════════════
+
+    # CB1 receptor — unbound state. Magenta/purple, moderate emissive.
+    def Material "CB1_Unbound"
+    {
+        token outputs:surface.connect = </Materials/CB1_Unbound/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.28, 0.0,  0.48)
+            color3f inputs:emissiveColor = (0.38, 0.0,  0.55)
+            float   inputs:roughness     = 0.28
+            float   inputs:metallic      = 0.12
+            token   outputs:surface
+        }
+    }
+
+    # CB1 receptor — THC-bound state. Bright magenta, strong emissive.
+    # emissiveColor animated in anim_states.usda:
+    #   - Bright pulse on binding event
+    #   - Settles to steady high glow
+    def Material "CB1_Bound"
+    {
+        token outputs:surface.connect = </Materials/CB1_Bound/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.45, 0.0,  0.65)
+            # [HDR] base value. Animated to (2.0, 0.0, 2.5) on binding flash.
+            color3f inputs:emissiveColor = (0.85, 0.0,  1.0)
+            float   inputs:roughness     = 0.18
+            float   inputs:metallic      = 0.18
+            token   outputs:surface
+        }
+    }
+
+    # Glutamate receptor — inactive (dark teal, subdued).
+    def Material "GlutamateReceptor_Inactive"
+    {
+        token outputs:surface.connect = </Materials/GlutamateReceptor_Inactive/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.08, 0.28, 0.38)
+            color3f inputs:emissiveColor = (0.0,  0.08, 0.15)
+            float   inputs:roughness     = 0.45
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # Glutamate receptor — active (bright green-white flash).
+    # Animated in anim_states.usda: opacity pulses with each activation event.
+    def Material "GlutamateReceptor_Active"
+    {
+        token outputs:surface.connect = </Materials/GlutamateReceptor_Active/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.3,  1.0,  0.4)
+            # [HDR] activation flash
+            color3f inputs:emissiveColor = (0.4,  1.5,  0.55)
+            float   inputs:roughness     = 0.15
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # ══════════════════════════════════════════════════════════════════
+    # NEUROTRANSMITTER MATERIALS
+    # ══════════════════════════════════════════════════════════════════
+
+    # Glutamate — dark orange / reddish, primarily emissive.
+    # emissiveColor animated in anim_states.usda (same orange family).
+    def Material "GlutamateMaterial"
+    {
+        token outputs:surface.connect = </Materials/GlutamateMaterial/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.22, 0.06, 0.02)
+            color3f inputs:emissiveColor = (0.48, 0.12, 0.03)
+            float   inputs:roughness     = 0.12
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # Vesicle — translucent cyan sphere.
+    # Should be slightly transparent to suggest a lipid bilayer shell.
+    def Material "VesicleMaterial"
+    {
+        token outputs:surface.connect = </Materials/VesicleMaterial/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.18, 0.58, 0.80)
+            color3f inputs:emissiveColor = (0.0,  0.16, 0.30)
+            float   inputs:roughness     = 0.50
+            float   inputs:metallic      = 0.0
+            float   inputs:opacity       = 0.52
+            float   inputs:ior           = 1.38
+            token   outputs:surface
+        }
+    }
+
+    # THC molecule — amber/gold, metallic-adjacent, emissive.
+    # Should read as "foreign" and "special" — distinct from biological molecules.
+    def Material "THCMaterial"
+    {
+        token outputs:surface.connect = </Materials/THCMaterial/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.48, 0.28, 0.0)
+            color3f inputs:emissiveColor = (1.0,  0.65, 0.0)
+            float   inputs:roughness     = 0.14
+            float   inputs:metallic      = 0.32
+            token   outputs:surface
+        }
+    }
+
+    # ══════════════════════════════════════════════════════════════════
+    # FX MATERIALS — animated opacity and emissive
+    # ══════════════════════════════════════════════════════════════════
+
+    # Binding ripple — magenta disc, scale and opacity animated.
+    # Fires on each CB1 binding event. Scale expands, opacity fades.
+    def Material "BindingRipple"
+    {
+        token outputs:surface.connect = </Materials/BindingRipple/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.45, 0.0,  0.75)
+            color3f inputs:emissiveColor = (0.90, 0.0,  1.0)
+            float   inputs:roughness     = 0.0
+            # opacity animated by anim_states.usda. Default = invisible.
+            float   inputs:opacity       = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # ══════════════════════════════════════════════════════════════════
+    # ENVIRONMENT MATERIALS
+    # ══════════════════════════════════════════════════════════════════
+
+    # Extracellular matrix — soft deep slate (not pitch black), neutral cool gray.
+    # Keeps the synapse readable; avoids purple tint.
+    def Material "ExtracellularMaterial"
+    {
+        token outputs:surface.connect = </Materials/ExtracellularMaterial/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.07, 0.075, 0.082)
+            color3f inputs:emissiveColor = (0.018, 0.02, 0.022)
+            float   inputs:roughness     = 0.92
+            float   inputs:metallic      = 0.0
+            token   outputs:surface
+        }
+    }
+
+    # Background glow sphere — primary environment mood driver.
+    # emissiveColor animated in anim_states.usda:
+    #   Calm/establishing: neutral cool slate (no violet)
+    #   Stress peak:       (0.50, 0.10, 0.02)  — warm red-orange [HDR]
+    #   Regulated end:     soft blue-gray (no purple)
+    # opacity animated:
+    #   Normal:  0.05
+    #   Stress:  0.28
+    #   Regulated: 0.06
+    def Material "BackgroundGlow"
+    {
+        token outputs:surface.connect = </Materials/BackgroundGlow/Shader.outputs:surface>
+
+        def Shader "Shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor  = (0.055, 0.06, 0.065)
+            color3f inputs:emissiveColor = (0.028, 0.034, 0.038)
+            float   inputs:roughness     = 0.0
+            float   inputs:opacity       = 0.05
+            token   outputs:surface
+        }
+    }
+}

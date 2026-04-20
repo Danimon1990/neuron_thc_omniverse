@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    doc = """Synaptic cleft and environment layer.
+    Defines the extracellular space, background, and environment mood.
+    Sits below molecules.usda in the sublayer stack — molecules compose on top.
+    """
+)
+
+def Xform "World"
+{
+    # ── Environment ───────────────────────────────────────────────────
+    # Provides the dark biological context for the scene.
+    # Extracellular space is dense with water, ions, and proteins —
+    # we represent this as a dark, subtly textured background volume.
+
+    def Xform "Environment"
+    {
+        # Dark background mesh enclosing the scene.
+        # Acts as the "walls" of the extracellular space visible in frame.
+        
+        # BackgroundGlow — large emissive sphere whose color animates
+        # between cool blue-violet (calm) and red-orange (stress).
+        # This is the primary environment mood driver.
+        
+
+        # Amygdala context — very faint neuron silhouettes in background.
+        # Suggests we are inside a brain region, not in empty space.
+        # TODO: add subtle background neuron meshes here (low poly, far Z).
+        def Xform "AmygdalaContext" (
+            doc = "Placeholder for background neuron silhouettes (optional detail)."
+        )
+        {
+            token visibility = "invisible"
+            # Enable and populate in a later production pass.
+        }
+    }
+}

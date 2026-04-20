@@ -1,0 +1,90 @@
+#usda 1.0
+(
+    doc = """THC Modulation of Glutamate Signaling — Amygdala Synapse
+    ================================================================
+    Scientific-cinematic animation of CB1-mediated glutamate regulation.
+
+    Biological context:
+      - One glutamatergic synapse in the amygdala
+      - Presynaptic neuron (cyan) releases glutamate via vesicle fusion
+      - THC binds CB1 receptors on the presynaptic membrane
+      - CB1 activation (Gi/o coupling) reduces vesicle release probability
+      - Postsynaptic neuron (blue-violet) receives glutamate via AMPA/NMDA receptors
+
+    Scene duration : 40 seconds at 24fps = 960 timecodes (main stage: thc_cb1_neuron.usda)
+    Artistic scale : 1 USD unit ≈ 50 nm (conceptual, not enforced)
+                     Synaptic cleft ≈ 2 units
+                     Terminal bouton ≈ 4–8 units
+                     Neuron bodies ≈ 30+ units (partial / off-frame)
+
+    Layer order (strongest opinion → weakest):
+      [0] animation/anim_states.usda   — time-sampled overrides
+      [1] cameras/cameras.usda
+      [2] lights/lights.usda
+      [3] molecules/molecules.usda     — glutamate PointInstancer, THC refs, FX
+      [4] structure/synapse.usda       — cleft environment
+      [5] structure/neurons.usda       — neuron geometry + receptor placement
+      [6] materials/materials.usda     — base material definitions
+
+    To add a phase animation file, prepend it BEFORE anim_states.usda
+    or, in production, replace anim_states.usda with a sublayer list of
+    per-phase files (anim_phase01.usda, anim_phase02.usda, ...).
+
+    Omniverse / Isaac Sim: @./ relative sublayers often fail to load for local
+    disk roots, so only /World appears in the Stage. Sublayers below use
+    absolute paths; if you move the project folder, update the path prefix.
+    """
+
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    timeCodesPerSecond = 24
+    startTimeCode = 0
+    endTimeCode = 960
+
+    prepend sublayers = [
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/animation/anim_states.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/cameras/cameras.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/lights/lights.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/molecules/molecules.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/synapse.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/neurons.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/materials/materials.usda@
+    ]
+)
+
+# /World is the scene root and defaultPrim.
+# All content is defined in sublayers above.
+# This prim exists here to hold scene-level narrative control attributes
+# that can be driven by the animation layer.
+
+def Xform "World"
+{
+    # ── Narrative / artistic control attributes ───────────────────────
+    # These are authored here as defaults.
+    # The animation layer overrides them with timeSamples.
+
+    # releaseRate: drives vesicle fusion frequency and particle count.
+    # 0.0 = silent, 1.0 = maximum stress overactivation.
+    # Biologically maps to P_r (vesicle release probability) × n_docked.
+    custom float userProperties:releaseRate = 0.3
+
+    # stressLevel: drives environment color temperature.
+    # 0.0 = calm blue-violet, 1.0 = hot red-orange stress state.
+    custom float userProperties:stressLevel = 0.0
+
+    # thcPresent: narrative flag (e.g. amber spotlight); THC geometry is THC_Instance_* in molecules.usda.
+    custom bool userProperties:thcPresent = false
+
+    # boundLigandCount: accumulated CB1 receptors with THC bound (0–4).
+    # Drives visual suppression of glutamate release downstream.
+    custom int userProperties:boundLigandCount = 0
+
+    # signalingIntensity: composite readout.
+    # Drives postsynaptic activation FX frequency and emissive brightness.
+    custom float userProperties:signalingIntensity = 0.3
+
+    # pulseSpeed: rhythm multiplier for vesicle fusion animations.
+    # 1.0 = normal rhythm, 3.0 = stress-state fast rhythm.
+    custom float userProperties:pulseSpeed = 1.0
+}

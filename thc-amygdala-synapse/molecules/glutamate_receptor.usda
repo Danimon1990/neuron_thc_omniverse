@@ -1,0 +1,170 @@
+#usda 1.0
+(
+    doc = """Glutamate receptor prototypes.
+    =====================================
+    Two prototypes defined here:
+      - /AMPAReceptor  — AMPA-type ionotropic glutamate receptor
+      - /NMDAReceptor  — NMDA-type ionotropic glutamate receptor
+
+    Biological references:
+      AMPA (GluA1-4): tetrameric, mushroom-shaped. Extracellular ligand-binding
+        domain (LBD) is a clamshell per subunit. Ion channel domain below membrane.
+        Fast-activating. PDB: 3KG2 (GluA2), 5L1F (GluA2+auxiliary subunit).
+
+      NMDA (GluN1/GluN2): also tetrameric, larger extracellular domain,
+        slower kinetics, requires co-agonist glycine + glutamate.
+        Voltage-dependent Mg2+ block at resting potential.
+        PDB: 4PE5 (GluN1/GluN2B). NOT modeled in detail here.
+
+    Visual representation (stylized):
+      AMPAR: compact mushroom — 4 lobes visible from above, channel pore in center.
+      NMDAR: slightly taller, more elongated, same 4-fold symmetry.
+
+    Color:
+      Inactive: dark teal / subdued. Materials/GlutamateReceptor_Inactive
+      Active:   bright green-white flash. Materials/GlutamateReceptor_Active
+               (activation material animated in anim_states.usda)
+    """
+)
+
+# ── AMPA receptor prototype ──────────────────────────────────────────────────
+# Stylized: 4 lobes (extracellular LBD) around a central channel.
+# Mushroom shape: wider cap, narrow stem into membrane.
+
+def Xform "AMPAReceptor" (
+    doc = """AMPA-type ionotropic glutamate receptor.
+             Fast-activating. Primary mediator of excitatory postsynaptic current.
+             Flashes green-white when glutamate binds."""
+)
+{
+    # Four LBD lobes (extracellular, above membrane)
+    def Sphere "LBD_A" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.22
+        double3 xformOp:translate = (0.22, 0.45, 0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "LBD_B" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.22
+        double3 xformOp:translate = (-0.22, 0.45, 0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "LBD_C" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.22
+        double3 xformOp:translate = (0.22, 0.45, -0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "LBD_D" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.22
+        double3 xformOp:translate = (-0.22, 0.45, -0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    # Transmembrane / channel region (cylinder, narrower, below LBD)
+    def Cylinder "Channel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double height = 0.5
+        double radius = 0.18
+        token axis = "Y"
+        double3 xformOp:translate = (0, 0.0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+}
+
+# ── NMDA receptor prototype ──────────────────────────────────────────────────
+# Taller than AMPAR. Larger ATD (amino-terminal domain) above the LBD.
+# Same 4-fold symmetry. Distinct from AMPAR visually by height and ATD presence.
+
+def Xform "NMDAReceptor" (
+    doc = """NMDA-type ionotropic glutamate receptor.
+             Slower kinetics, Mg2+-blocked at rest.
+             Requires glutamate + glycine co-agonist.
+             Slightly taller and broader than AMPAR."""
+)
+{
+    # Amino-terminal domains (ATD) — large, outermost extracellular layer
+    def Sphere "ATD_A" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.2
+        double3 xformOp:translate = (0.25, 0.85, 0.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "ATD_B" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.2
+        double3 xformOp:translate = (-0.25, 0.85, 0.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "ATD_C" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.2
+        double3 xformOp:translate = (0.25, 0.85, -0.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    def Sphere "ATD_D" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.2
+        double3 xformOp:translate = (-0.25, 0.85, -0.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    # LBD layer (below ATD)
+    def Sphere "LBD_Core" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.28
+        double3 xformOp:translate = (0, 0.45, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+
+    # Channel (transmembrane)
+    def Cylinder "Channel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double height = 0.5
+        double radius = 0.2
+        token axis = "Y"
+        double3 xformOp:translate = (0, 0.0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </Materials/GlutamateReceptor_Inactive>
+    }
+}

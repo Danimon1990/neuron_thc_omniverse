@@ -1,0 +1,34 @@
+newmtl neuron_cell_1131_a_MatSG
+Ni 1.6
+Ka 0 0 0
+Pm 0
+d 1.0
+Ke 0.0
+Kd 0 0 0
+adobe_map_normal neuron_cell_1131/neuron_cell_1131_a_Mat_normal.png
+Tr 0
+illum 7
+Ks 1 1 1
+adobe_map_roughness neuron_cell_1131/neuron_cell_1131_a_Mat_roughness.png
+adobe_interior_color 1.0 1.0 1.0
+adobe_density 0.0
+Ns 16
+adobe_map_translucence neuron_cell_1131/neuron_cell_1131_a_Mat_translucence.png
+map_Kd neuron_cell_1131/neuron_cell_1131_a_Mat_baseColor.png
+newmtl neuron_cell_1131_b_MatSG
+Ni 1.6
+Ka 0 0 0
+Pm 0
+d 1.0
+Ke 0.0
+Kd 0 0 0
+adobe_map_normal neuron_cell_1131/neuron_cell_1131_b_Mat_normal.png
+Tr 0
+illum 7
+Ks 1 1 1
+adobe_map_roughness neuron_cell_1131/neuron_cell_1131_b_Mat_roughness.png
+adobe_interior_color 1.0 1.0 1.0
+adobe_density 0.0
+Ns 16
+adobe_map_translucence neuron_cell_1131/neuron_cell_1131_b_Mat_translucence.png
+map_Kd neuron_cell_1131/neuron_cell_1131_b_Mat_baseColor.png

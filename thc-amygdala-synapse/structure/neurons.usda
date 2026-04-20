@@ -1,0 +1,294 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (0, 0, 500)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (-15.362006950802684, -6.243520093411659, -12.374607207006795)
+                double3 target = (7.345511097156532e-7, 0.000006383830194245377, 0.000004508933201918808)
+            }
+            dictionary Right = {
+                double3 position = (-500, 0, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 500, 0)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./neurons.usda"
+        }
+        dictionary renderSettings = {
+        }
+    }
+    doc = """Neuron structure layer.
+    Defines PresynapticNeuron and PostsynapticNeuron under /World.
+
+    Coordinate system:
+      Y+ = presynaptic side (above cleft)
+      Y- = postsynaptic side (below cleft)
+      Synaptic cleft is centered at Y = 0
+      Cleft thickness ≈ 2 units (membrane faces at Y ≈ +1 and Y ≈ -1)
+
+    Geometry is stylized placeholder — replace with sculpted meshes
+    or procedural geometry. Spheres and Capsules are used for clarity.
+
+    CB1 and glutamate receptor instances are placed here because their
+    spatial position is defined by membrane anatomy, not by molecule data.
+    Their geometry is referenced from the molecules/ directory.
+
+    Material paths reference /Materials defined in materials/materials.usda,
+    which is a weaker sublayer than this file — valid at composition time.
+    """
+)
+
+def Xform "World"
+{
+    def Xform "PresynapticNeuron" (
+        doc = "Presynaptic glutamatergic neuron. Source of glutamate release."
+    )
+    {
+        def Sphere "Body" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Materials/NeuronBody_Pre>
+            token purpose = "render"
+            double radius = 18
+            double3 xformOp:translate = (0, 30, -8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Capsule "Axon" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            token axis = "Y"
+            double height = 12
+            rel material:binding = </Materials/NeuronMembrane_Pre>
+            double radius = 0.7
+            double3 xformOp:translate = (0, 15, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Terminal" (
+            doc = """Presynaptic terminal (bouton).
+                     This is the densest area of scene detail.
+                     The membrane hemisphere faces downward (Y-) toward the cleft."""
+        )
+        {
+            double3 xformOp:translate = (0, 5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "Membrane" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </Materials/NeuronMembrane_Pre>
+                double radius = 4
+            }
+
+            def Xform "VesiclePool" (
+                doc = """Synaptic vesicle pool.
+                         Reserve pool vesicles scatter inside the terminal.
+                         Docking vesicles cluster near the active zone.
+                         PointInstancer defined in molecules/molecules.usda."""
+            )
+            {
+            }
+
+            def Xform "CB1Receptors" (
+                doc = """CB1 (cannabinoid receptor type 1) instances.
+                         Three receptors around active zone perimeter.
+                         Geometry: stylized 7-helix barrel, partially embedded in membrane.
+                         State: receptorBindingState 0=unbound, 1=THC-bound.
+                         Color: magenta/purple (unbound), bright magenta (bound)."""
+            )
+            {
+                def Xform "CB1_0" (
+                    prepend references = @../molecules/cb1_receptor.usda@</CB1Receptor>
+                )
+                {
+                    custom int userProperties:receptorBindingState = 0
+                    float3 xformOp:rotateXYZ = (25.647703, 3.927205, 2.7179255)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.1551698632006849, -3.4304381250911273, -1.6940161387218593)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                def Xform "CB1_1" (
+                    prepend references = @../molecules/cb1_receptor.usda@</CB1Receptor>
+                )
+                {
+                    custom int userProperties:receptorBindingState = 0
+                    quatf xformOp:orient = (0.96890014, -0.07644921, 0.026373656, -0.23386419)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-1.661324134857519, -3.449686507556905, -1.087718087283099e-14)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "CB1_2" (
+                    prepend references = @../molecules/cb1_receptor.usda@</CB1Receptor>
+                )
+                {
+                    custom int userProperties:receptorBindingState = 0
+                    float3 xformOp:rotateXYZ = (71.282776, 103.97198, 94.71675)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.8943191654109868, -3.6146537888644295, 0.4119521038461029)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def Xform "PostsynapticNeuron" (
+        doc = "Postsynaptic neuron. Receives glutamate via ionotropic receptors."
+    )
+    {
+        def Sphere "Body" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Materials/NeuronBody_Post>
+            token purpose = "render"
+            double radius = 18
+            double3 xformOp:translate = (0, -30, -8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Capsule "Dendrite" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            token axis = "Y"
+            double height = 12
+            rel material:binding = </Materials/NeuronMembrane_Post>
+            double radius = 0.9
+            double3 xformOp:translate = (0, -15, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "DendriticSpine" (
+            doc = """Dendritic spine — the postsynaptic compartment.
+                     Membrane faces upward (Y+) toward the cleft.
+                     Contains AMPA and NMDA receptors anchored in the PSD."""
+        )
+        {
+            double3 xformOp:translate = (0, -5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "Membrane" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </Materials/NeuronMembrane_Post>
+                double radius = 3.5
+            }
+
+            def Xform "GlutamateReceptors" (
+                doc = "AMPA and NMDA ionotropic glutamate receptors on postsynaptic membrane."
+            )
+            {
+                def Xform "AMPAR_0" (
+                    prepend references = @../molecules/glutamate_receptor.usda@</AMPAReceptor>
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.815854639847144, 3.2992659018727215, 0.9886887748211285)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "AMPAR_1" (
+                    prepend references = @../molecules/glutamate_receptor.usda@</AMPAReceptor>
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.75, 3.419330955248319, 0.4)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "NMDAR_0" (
+                    prepend references = @../molecules/glutamate_receptor.usda@</NMDAReceptor>
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.6155973566922515, 3.1282291323551545, -0.9113149239053037)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+    }
+}
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </OmniverseKit_Persp>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}
+

@@ -1,0 +1,5 @@
+.venv-usd/
+.~lock.*
+__pycache__/
+*.pyc
+.DS_Store

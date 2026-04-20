@@ -1,0 +1,445 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+)
+
+def Xform "World"
+{
+    def Sphere "Atom_C_0"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_1"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (1.4, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_2"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (2.1, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_3"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (1.4, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_4"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (0, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_5"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-0.7, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_O_6"
+    {
+        color3f[] primvars:displayColor = [(1, 0.1, 0.1)]
+        double radius = 0.32
+        double3 xformOp:translate = (-2.1, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_7"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-2.8, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_8"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.2, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_9"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.9, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_10"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.2, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_11"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-2.8, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_12"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.9, -1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_O_13"
+    {
+        color3f[] primvars:displayColor = [(1, 0.1, 0.1)]
+        double radius = 0.32
+        double3 xformOp:translate = (2.1, 3.63, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_14"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (3.5, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_15"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (4.2, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_16"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (5.6, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_17"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (6.3, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_18"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (7.7, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_19"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.9, 2.42, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_20"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.9, 2.42, -1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_21"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-6.3, -1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Sphere "Atom_C_22"
+    {
+        color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+        double radius = 0.35
+        double3 xformOp:translate = (-4.9, -2.63, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cylinder "Bond_0_0_1"
+    {
+        double height = 1.4
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+        double3 xformOp:translate = (0.7, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_1_1_2"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.965813, 0, 0, -0.25923976)
+        double3 xformOp:translate = (1.75, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_2_2_3"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.965813, 0, -0, 0.25923976)
+        double3 xformOp:translate = (1.75, 1.815, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_3_3_4"
+    {
+        double height = 1.4
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+        double3 xformOp:translate = (0.7, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_4_4_5"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, -0, 0.965813)
+        double3 xformOp:translate = (-0.35, 1.815, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_5_5_0"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, 0, -0.965813)
+        double3 xformOp:translate = (-0.35, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_6_5_6"
+    {
+        double height = 1.4000000000000001
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+        double3 xformOp:translate = (-1.4, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_7_6_7"
+    {
+        double height = 1.3978912690191607
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, -0, 0.965813)
+        double3 xformOp:translate = (-2.45, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_8_7_8"
+    {
+        double height = 1.4000000000000004
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+        double3 xformOp:translate = (-3.5, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_9_8_9"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.965813, 0, -0, 0.25923976)
+        double3 xformOp:translate = (-4.550000000000001, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_10_9_10"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.965813, 0, 0, -0.25923976)
+        double3 xformOp:translate = (-4.550000000000001, 1.815, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_11_10_11"
+    {
+        double height = 1.4000000000000004
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+        double3 xformOp:translate = (-3.5, 2.42, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_12_11_5"
+    {
+        double height = 2.4236542657730697
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.5003768, 0, 0, -0.8658078)
+        double3 xformOp:translate = (-1.75, 1.815, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_13_8_12"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, -0, 0.965813)
+        double3 xformOp:translate = (-4.550000000000001, -0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_14_3_13"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.965813, 0, 0, -0.25923976)
+        double3 xformOp:translate = (1.75, 3.025, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_15_13_14"
+    {
+        double height = 1.8504323819042943
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.41599205, 0, 0, -0.9093683)
+        double3 xformOp:translate = (2.8, 3.025, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_16_14_15"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, 0, -0.965813)
+        double3 xformOp:translate = (3.85, 1.815, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_17_15_16"
+    {
+        double height = 1.3999999999999995
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+        double3 xformOp:translate = (4.9, 1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_18_16_17"
+    {
+        double height = 1.397891269019161
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.25923976, 0, 0, -0.965813)
+        double3 xformOp:translate = (5.949999999999999, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_19_3_19"
+    {
+        double height = 6.476109943476872
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0.16378045, -0, 0.6878779)
+        double3 xformOp:translate = (-1.7500000000000002, 2.42, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_20_9_18"
+    {
+        double height = 12.657965871339679
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.67246115, 0, 0, -0.7401324)
+        double3 xformOp:translate = (1.4, 0.605, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_21_9_19"
+    {
+        double height = 1.927200041511
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.902179, 0.43136188, 0, 0)
+        double3 xformOp:translate = (-4.9, 1.815, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_22_12_20"
+    {
+        double height = 3.9277092560422546
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.9808677, -0.1946756, 0, 0)
+        double3 xformOp:translate = (-4.9, 0.605, -0.75)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Cylinder "Bond_23_12_21"
+    {
+        double height = 1.3999999999999995
+        color3f[] primvars:displayColor = [(0.7, 0.7, 0.7)]
+        double radius = 0.08
+        quatf xformOp:orient = (0.70710677, 0, -0, 0.70710677)
+        double3 xformOp:translate = (-5.6, -1.21, 0)
+        uniform token[] xformOpOrder = ["xformOp:orient", "xformOp:translate"]
+    }
+
+    def Camera "Camera"
+    {
+        quatf xformOp:orient = (0.70710677, -0, -0.70710677, -0)
+        double3 xformOp:translate = (0, 5, 30)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def DistantLight "Light"
+    {
+        double3 xformOp:translate = (0, 5, -100)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

@@ -1,0 +1,109 @@
+#usda 1.0
+(
+    doc = """Cameras layer.
+    ======================
+    Four cameras covering the 7 phases.
+    Camera transforms animated in animation/anim_states.usda.
+
+    EstablishingCamera — Phase 01, 07: wide, both neurons, push in
+    SynapseCamera      — Phase 02, 03, 05, 06: tight on cleft
+    THCEntryCamera     — Phase 04: wider angle, shows THC approach
+    RegulatedCamera    — Phase 07: slow pull-back to balanced framing
+
+    USD cameras use a right-handed coordinate system.
+    Camera looks down -Z by default. Positioned above and back from the cleft.
+    """
+)
+
+def Xform "World"
+{
+    def Xform "Cameras"
+    {
+        # Wide establishing shot — used Phase 01 and Phase 07 pull-back.
+        # Positioned far from synapse, looking in at moderate angle.
+        def Camera "EstablishingCamera"
+        {
+            float focalLength = 50.0
+            float horizontalAperture = 36.0
+            float verticalAperture = 24.0
+            float focusDistance = 45.0
+            float fStop = 4.0
+            double3 xformOp:translate = (8, 10, 45)
+            float3 xformOp:rotateXYZ = (-12, 10, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        # Close-up on the synaptic cleft — primary camera for signaling phases.
+        # Tight framing: cleft fills ~2/3 of frame, both membranes visible.
+        def Camera "SynapseCamera"
+        {
+            float focalLength = 85.0
+            float horizontalAperture = 36.0
+            float verticalAperture = 24.0
+            float focusDistance = 8.0
+            float fStop = 2.8
+            double3 xformOp:translate = (4, 0, 12)
+            float3 xformOp:rotateXYZ = (0, -18, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        # THC entry camera — Phase 04. Wider to show THC approach trajectory.
+        # Offset to side so THC molecules enter from screen edge.
+        def Camera "THCEntryCamera"
+        {
+            float focalLength = 40.0
+            float horizontalAperture = 36.0
+            float verticalAperture = 24.0
+            float focusDistance = 14.0
+            float fStop = 3.5
+            double3 xformOp:translate = (-6, 4, 16)
+            float3 xformOp:rotateXYZ = (-10, 22, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        # Regulated end camera — Phase 07.
+        # Starts tight on the bound CB1 receptors, pulls back to establishing framing.
+        # Animate translate to match EstablishingCamera position at end of pull-back.
+        def Camera "RegulatedCamera"
+        {
+            float focalLength = 65.0
+            float horizontalAperture = 36.0
+            float verticalAperture = 24.0
+            float focusDistance = 10.0
+            float fStop = 3.5
+            double3 xformOp:translate = (3, -1, 10)
+            float3 xformOp:rotateXYZ = (5, -12, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        # Master animated camera — the single prim bound for rendering/playback.
+        # Its transform is driven by timeSamples in animation/anim_states.usda.
+        # Hard cuts are authored as consecutive-frame keyframes (e.g. frame 71/72).
+        # Bind this camera in your renderer or viewport for full sequence playback.
+        # Default position: Phase 01 Establishing shot (far out, wide angle).
+        def Camera "ActiveCamera"
+        {
+            float focalLength = 50.0
+            float horizontalAperture = 36.0
+            float verticalAperture = 24.0
+            float focusDistance = 45.0
+            float fStop = 4.0
+            double3 xformOp:translate = (12.0, 14.0, 56.0)
+            float3 xformOp:rotateXYZ = (-12.0, 10.0, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+}
+
+# RenderSettings designates ActiveCamera as the render/playback camera.
+# usdview respects this automatically. In Isaac Sim: bind via the Viewport camera menu.
+def Scope "Render"
+{
+    def RenderSettings "Settings"
+    {
+        uniform token aspectRatioConformPolicy = "expandAperture"
+        uniform int2 resolution = (1920, 1080)
+        uniform float pixelAspectRatio = 1.0
+        rel camera = </World/Cameras/ActiveCamera>
+    }
+}

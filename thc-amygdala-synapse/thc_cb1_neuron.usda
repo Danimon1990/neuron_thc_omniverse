@@ -1,0 +1,314 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (-10.081256382824629, 3.7950193460164514, 22.07359451731092)
+                double3 target = (2.952055894999299, -6.458449393426168, -19.466985144325275)
+            }
+            dictionary Right = {
+                double3 position = (-5, 0, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 5, 0)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/World/medium_spiny_neuron" = {
+            }
+            dictionary "/World/neuron_cell_1131" = {
+            }
+            dictionary "/World/neuron_cell_1132" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./thc_cb1_neuron.usda"
+        }
+        int refinementOverrideImplVersion = 0
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "World"
+    doc = """THC / CB1 synapse — animation/anim_states.usda is strongest (lights, materials, FX, narrative attrs).
+    Playback 0–960 @ 24fps. In Kit: open the USD Timeline (Animation), set the range to 0–960, scrub or Play — the main viewport Play control may not advance USD time.
+    Glutamate layout: generated/thc_cb1_static_layer.usda. Viewport: OmniverseKit_Persp (no cameras sublayer in Phase 1).
+    Rebuild static glutamate: python3 scripts/build_thc_cb1_neuron.py (preserves this root unless --rewrite-root)."""
+    endTimeCode = 960
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/animation/anim_states.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/lights/lights.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/molecules/molecules.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/synapse.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/neurons.usda@,
+        @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/materials/materials.usda@
+    ]
+    timeCodesPerSecond = 24
+    upAxis = "Y"
+)
+
+over "Render"
+{
+    over "OmniverseKit"
+    {
+        over "HydraTextures"
+        {
+            over "omni_kit_widget_viewport_ViewportTexture_0"
+            {
+                rel camera = </OmniverseKit_Persp>
+                bool omni:rtx:rt:ecoMode:enabled
+                bool omni:rtx:scene:useViewLightingMode
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+}
+
+over "World"
+{
+    over "Environment"
+    {
+        over "ExtracellularMatrix"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (107.89381065329412, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        over "BackgroundGlow"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 57.61564776341504)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Looks"
+    {
+        def Material "CB1_receptor"
+        {
+            token outputs:mdl:displacement.connect = </World/Looks/CB1_receptor/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </World/Looks/CB1_receptor/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </World/Looks/CB1_receptor/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_color_constant = (0.4803382, 0.6666666, 0.2237548)
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+
+    over "PresynapticNeuron"
+    {
+        over "Terminal"
+        {
+            over "CB1Receptors"
+            {
+                over "CB1_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/CB1_receptor> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                over "CB1_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/CB1_receptor> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                over "CB1_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Looks/CB1_receptor> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                    float3 xformOp:rotateXYZ = (71.282776, 103.97198, 94.71675)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (1.082701893319148, -3.6146537888644295, 0.41195210384610204)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "Body"
+        {
+            token visibility = "invisible"
+        }
+
+        over "Axon"
+        {
+            token visibility = "invisible"
+        }
+    }
+
+    over "SynapticCleft"
+    {
+        over "THC_Instance_0"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate.timeSamples = {
+                480: (4.2, -1.42, 4.2),
+                660: (0.155, 1.48, -1.62),
+                700: (0.155, 1.55, -1.67),
+                960: (0.155, 1.55, -1.67),
+            }
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        over "THC_Instance_1"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate.timeSamples = {
+                480: (-4.2, -0.42, -12.6),
+                660: (-1.58, 1.38, 0.02),
+                700: (-1.66, 1.5, 0),
+                740: (-1.66, 1.52, 0),
+                960: (-1.66, 1.52, 0),
+            }
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        over "THC_Instance_2"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate.timeSamples = {
+                480: (4.2, 0.42, 8.4),
+                680: (0.82, 1.28, 0.12),
+                720: (0.89, 1.4, 0.35),
+                760: (0.894, 1.42, 0.412),
+                960: (0.894, 1.42, 0.412),
+            }
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    over "PostsynapticNeuron"
+    {
+        over "DendriticSpine"
+        {
+            over "GlutamateReceptors"
+            {
+                over "NMDAR_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </Materials/GlutamateReceptor_Inactive> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                over "AMPAR_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </Materials/GlutamateReceptor_Inactive> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                over "AMPAR_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </Materials/GlutamateReceptor_Inactive> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+            }
+
+            over "Membrane"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (0.86, 0.86, 0.86)
+                double3 xformOp:translate = (0, 0.5510451137336219, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        over "Body"
+        {
+            token visibility = "invisible"
+        }
+
+        over "Dendrite"
+        {
+            token visibility = "invisible"
+        }
+    }
+
+    def "neuron_cell_1131" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend payload = @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/neuron_cell_1131.usda@</neuron_cell_1131>
+    )
+    {
+        rel material:binding = </Materials/NeuronBody_Pre> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (2045.9348, 2045.9348, 2045.9348)
+        double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+        double3 xformOp:translate = (-152.4169211746995, -78.84219225304213, 4.215773070599937)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+    }
+
+    def "neuron_cell_1132" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend payload = @/home/daniel/Documents/420-neuro/thc-amygdala-synapse/structure/neuron_cell_1131.usda@</neuron_cell_1131>
+    )
+    {
+        rel material:binding = </Materials/NeuronBody_Pre> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (2045.9348, 2045.9348, 2045.9348)
+        double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+        double3 xformOp:translate = (135.79184473834593, -249.0288479480704, 19.09252020127322)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+    }
+}
+
+over "Materials"
+{
+    over "THCMaterial"
+    {
+        over "Shader"
+        {
+            color3f inputs:diffuseColor = (0.1051024, 0.5195402, 0.24229547)
+            color3f inputs:emissiveColor = (0.17701344, 0.570115, 0.04718192)
+            float inputs:ior = 2.3899999
+            float inputs:metallic = 0.21
+            float inputs:opacity = 0.11
+            color3f inputs:specularColor = (0.27868408, 0.64827585, 0.28887975)
+        }
+    }
+}
+

@@ -1,0 +1,385 @@
+#usda 1.0
+(
+    doc = """Molecules layer.
+    ========================
+    Defines all molecular-scale dynamic content under /World:
+
+      /World/SynapticCleft          — variant-controlled cleft with:
+        /GlutamateMolecules         — PointInstancer (12; hero burst; motion in anim_states)
+        /GlutamateStream            — PointInstancer (48; continuous flow; anim_states)
+        /THC_Instance_*             — three ball-and-stick refs to thc_molecule.usda
+        /FX/...                     — visual effect helpers
+
+    Also uses 'over' prims to add the VesicleInstancer into the
+    VesiclePool placeholder defined in structure/neurons.usda.
+
+    PointInstancer: 12 hero + 48 stream glutamate (motion in anim_states); three THC Xform references.
+    For animation, a Python script should generate timeSampled
+    positions/protoIndices/invisibleIds and write them to this file
+    or to a dedicated particles_anim.usda sublayered above this one.
+
+    THC molecule prototype:
+      Stylized ring-system shape representing the tricyclic terpenoid
+      structure of THC (C21H30O2). This is NOT atomic resolution.
+      THC is a lipophilic small molecule — its cartoon representation
+      should suggest a flat, ring-based structure.
+      Do NOT use a FASTA sequence. THC is not a protein.
+    """
+)
+
+def Xform "World"
+{
+    # ══════════════════════════════════════════════════════════════════
+    # SYNAPTIC CLEFT — the primary dynamic space
+    # ══════════════════════════════════════════════════════════════════
+
+    def Xform "SynapticCleft" (
+        doc = """Synaptic cleft: the ~20nm gap between pre and postsynaptic membranes.
+                 In artistic scale: ~2 units (from Y=+1 to Y=-1).
+                 Contains glutamate (PointInstancer) and three THC references.
+                 Signaling state controlled by variant."""
+
+        variantSets = ["signalingState"]
+        variants = {
+            string signalingState = "normal"
+        }
+    )
+    {
+        # ── Signaling state variants ──────────────────────────────────
+        # Use these for quick art-direction preview switching.
+        # For animation, drive attributes directly with timeSamples in anim_states.usda.
+        # Note: variants and timeSamples can conflict. Variants are for discrete
+        # editorial states; timeSamples provide the smooth runtime animation.
+        variantSet "signalingState" = {
+            "normal" {
+                custom float userProperties:releaseRate = 0.3
+                custom float userProperties:glutamateConcentration = 0.3
+                # Few glutamate molecules in cleft. Calm rhythm.
+            }
+            "stress" {
+                custom float userProperties:releaseRate = 0.9
+                custom float userProperties:glutamateConcentration = 0.9
+                # Many glutamate molecules. Fast fusion rate. Red-orange background.
+            }
+            "regulated" {
+                custom float userProperties:releaseRate = 0.15
+                custom float userProperties:glutamateConcentration = 0.1
+                # Very few molecules. THC has suppressed release. Calm.
+            }
+        }
+
+        # Invisible cleft volume — spatial reference for particle bounds.
+        # 4 units wide (X/Z), 2 units tall (Y), centered at origin.
+        def Cube "CleftVolume" (
+            doc = "Bounding box for the synaptic cleft. Used as spatial reference. Invisible."
+        )
+        {
+            double size = 1.0
+            float3 xformOp:scale = (4.0, 2.0, 4.0)
+            uniform token[] xformOpOrder = ["xformOp:scale"]
+            token visibility = "invisible"
+        }
+
+        # ── Glutamate PointInstancer ──────────────────────────────────
+        # Represents glutamate neurotransmitters (Glu) in the synaptic cleft.
+        # Biologically: each vesicle fusion event releases ~2000–5000 Glu molecules.
+        # Visually: we represent a release event as a pulse of 6–10 glowing spheres.
+        # At stress peak: 50–80 spheres visible simultaneously.
+        # At regulated state: 5–8 spheres.
+        #
+        # Animation: Python script generates positions per frame.
+        # Placeholder: 8 static particles for scene setup/preview.
+
+        def PointInstancer "GlutamateMolecules" (
+            doc = """Glutamate molecules in the synaptic cleft.
+                     Electric green, emissive. Drift from presynaptic to postsynaptic membrane.
+                     Count driven by releaseRate. Positions by Python generator."""
+        )
+        {
+            rel prototypes = [
+                </World/SynapticCleft/GlutamateMolecules/Protos/GlutamateProto>
+            ]
+
+            def Xform "Protos"
+            {
+                def Sphere "GlutamateProto" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                    doc = "Single glutamate molecule — small emissive sphere."
+                )
+                {
+                    double radius = 0.11
+                    rel material:binding = </Materials/GlutamateMaterial>
+                }
+            }
+
+            # Twelve instances: four each → AMPAR_0, AMPAR_1, NMDAR_0 (postsynaptic). Motion: anim_states.
+            int[] protoIndices = [
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+            ]
+
+            point3f[] positions = [
+                (0.565019, 1.557515, 0.561198),
+                (0.834549, 1.866090, 1.397718),
+                (0.840370, 1.529319, 0.565506),
+                (0.648067, 1.744942, 0.967643),
+                (-1.503690, 1.824715, 0.480339),
+                (-0.638275, 1.590125, 0.828325),
+                (-0.288697, 1.466373, 0.252935),
+                (-0.004449, 1.823564, 0.743353),
+                (0.355568, 1.609267, -0.485511),
+                (0.878531, 1.850853, -0.554647),
+                (0.870691, 1.533949, -1.320073),
+                (0.423372, 1.470501, -0.901803),
+                (0.004303, 1.575476, 0.575875),
+                (-0.573954, 1.652377, -0.061846),
+                (0.738004, 1.571864, -1.251653),
+                (0.361562, 1.634412, 0.490359),
+                (-0.730043, 1.591420, -0.030123),
+                (1.056153, 1.523244, -1.318550),
+                (0.307891, 1.745236, 1.399839),
+                (-0.231019, 1.544862, 0.668795),
+                (0.442387, 1.647996, -0.802412),
+                (0.840705, 1.779254, 0.886927),
+                (-0.228055, 1.744996, 0.538353),
+                (0.712989, 1.619770, -0.742845),
+                (0.969720, 1.848691, 0.670154),
+                (-0.827232, 1.631720, 0.070127),
+                (-0.118117, 1.655121, -0.954548),
+                (0.281902, 1.696592, 0.576846),
+                (-0.934216, 1.665359, 0.129130),
+                (1.102040, 1.901061, -0.772514),
+                (0.956466, 1.672230, 0.722062),
+                (-0.243255, 1.815792, 0.344500),
+                (0.253289, 1.593054, -1.218138),
+                (0.696046, 1.581772, 0.922957),
+                (-1.022162, 1.437619, 0.255061),
+                (0.346624, 1.445272, -0.875514)
+            ]
+
+            float3[] scales = [
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1),
+                (1, 1, 1)
+            ]
+
+            quath[] orientations = [
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0),
+                (1, 0, 0, 0)
+            ]
+
+            int64[] invisibleIds = []
+        }
+
+        # THC — references molecules/thc_molecule.usda (/World/Atoms)
+        def Xform "THC_Instance_0" (
+            prepend references = @thc_molecule.usda@</World/Atoms>
+        )
+        {
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate = (4.20, -1.42, 4.20)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+        }
+
+        def Xform "THC_Instance_1" (
+            prepend references = @thc_molecule.usda@</World/Atoms>
+        )
+        {
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate = (-1.0, 0.45, 0.28)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+        }
+
+        def Xform "THC_Instance_2" (
+            prepend references = @thc_molecule.usda@</World/Atoms>
+        )
+        {
+            double3 xformOp:scale = (0.12, 0.12, 0.12)
+            double3 xformOp:translate = (0.2, 0.35, -0.9)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+        }
+
+        # ── Visual FX ─────────────────────────────────────────────────
+        def Xform "FX" (
+            doc = "CB1 binding ripple. Visibility and scale animated in anim_states.usda."
+        )
+        {
+            # Binding ripple — fires outward from presynaptic membrane on each CB1 bind.
+            # Magenta disc that expands and fades. Fires 3 times (CB1_0–CB1_2).
+            # In production: use a separate prim per binding event, or replicate timing
+            # with multiple visibility pulses on this one prim.
+            def Sphere "BindingRipple" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+                doc = """Magenta expanding ring when THC binds a CB1 receptor.
+                         Fires 3 times (once per receptor) in Phase 05.
+                         Animated: scale expands, opacity fades."""
+            )
+            {
+                double radius = 0.5
+                double3 xformOp:translate = (0, -3.7, 0)
+                float3 xformOp:scale = (1, 0.05, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                rel material:binding = </Materials/BindingRipple>
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    # ══════════════════════════════════════════════════════════════════
+    # VESICLE INSTANCER — placed into the VesiclePool namespace
+    # defined as a placeholder in structure/neurons.usda
+    # ══════════════════════════════════════════════════════════════════
+
+    over Xform "PresynapticNeuron"
+    {
+        over Xform "Terminal"
+        {
+            over Xform "VesiclePool"
+            {
+                # Synaptic vesicles.
+                # Biology: ~40nm diameter lipid-bilayer spheres containing ~5000 Glu.
+                # Visual: small translucent cyan spheres inside the terminal.
+                #
+                # Two conceptual pools:
+                #   Reserve pool: scattered inside the terminal (far from membrane)
+                #   Docking pool: clustered at the active zone, ready to fuse
+                #
+                # Fusion event: a docked vesicle translates to membrane surface,
+                # then scales to 0 over ~3 frames as contents release.
+                # Simultaneously, glutamate molecules appear in the cleft.
+                #
+                # For animation: Python generates per-event transforms.
+                # Static placeholder: 12 vesicles scattered inside terminal.
+
+                def PointInstancer "VesicleInstancer" (
+                    doc = """Synaptic vesicle pool.
+                             Reserve pool vesicles + a few docked at the active zone.
+                             Vesicle fusion: translate to membrane, scale → 0.
+                             Positions: Python-generated or hand-placed."""
+                )
+                {
+                    rel prototypes = [
+                        </World/PresynapticNeuron/Terminal/VesiclePool/VesicleInstancer/Protos/VesicleProto>
+                    ]
+
+                    def Xform "Protos"
+                    {
+                        def Sphere "VesicleProto" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            double radius = 0.26
+                            rel material:binding = </Materials/VesicleMaterial>
+                        }
+                    }
+
+                    # Placeholder: 12 vesicles inside the terminal
+                    # Reserve pool (far from active zone, Y > -2):
+                    #   indices 0-8
+                    # Near-docking pool (near active zone, Y ≈ -2 to -3):
+                    #   indices 9-11
+                    int[] protoIndices = [
+                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+                    ]
+
+                    point3f[] positions = [
+                        # Reserve pool (scattered inside bouton)
+                        ( 0.60,  0.50,  0.30),
+                        (-0.45,  0.70,  0.20),
+                        ( 0.25,  0.30, -0.55),
+                        (-0.65,  0.45, -0.30),
+                        ( 0.35,  1.00,  0.40),
+                        (-0.20,  0.85,  0.50),
+                        ( 0.70,  0.20, -0.20),
+                        (-0.30,  0.55, -0.65),
+                        ( 0.10,  0.65,  0.60),
+                        # Docking pool (near active zone)
+                        (-0.50, -2.60,  0.10),
+                        ( 0.40, -2.55,  0.45),
+                        (-0.10, -2.70, -0.35)
+                    ]
+
+                    float3[] scales = [
+                        (1,1,1),(1,1,1),(1,1,1),(1,1,1),
+                        (1,1,1),(1,1,1),(1,1,1),(1,1,1),
+                        (1,1,1),(1,1,1),(1,1,1),(1,1,1)
+                    ]
+
+                    quath[] orientations = [
+                        (1,0,0,0),(1,0,0,0),(1,0,0,0),(1,0,0,0),
+                        (1,0,0,0),(1,0,0,0),(1,0,0,0),(1,0,0,0),
+                        (1,0,0,0),(1,0,0,0),(1,0,0,0),(1,0,0,0)
+                    ]
+
+                    int64[] invisibleIds = []
+                }
+            }
+        }
+    }
+}
